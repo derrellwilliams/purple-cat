@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mirrors tokens.css: purple for the icon and splash, paper behind the page. -->
+    <color name="purplecat_purple">#7A3EE0</color>
+    <color name="purplecat_paper">#FAF7F0</color>
+</resources>

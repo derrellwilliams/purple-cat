@@ -1,0 +1,54 @@
+/* Purple Cat design tokens. Every colour, size and timing lives here; feature code uses the
+   variables. The page is 960×600 CSS px on the Fire HD 8 (213 dpi, ratio 1.33). */
+
+@font-face {
+  font-family: "Allo";
+  src: url("./fonts/AlloVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  /* Colour: paper, purple ink, and primaries plus purple (palette.ts mirrors these for WebGL). */
+  --paper: #faf7f0;
+  --ink: #2b1b4f;
+  --ink-faint: rgb(43 27 79 / 0.1);
+  --red: #e4332b;
+  --orange: #f2780c;
+  --yellow: #fabd00;
+  --green: #20a548;
+  --blue: #1f57dc;
+  --purple: #7a3ee0;
+
+  /* Swiss grid: 12 columns, 24 px gutters and margins, 8 px baseline. */
+  --margin: 24px;
+  --gutter: 24px;
+  --col: calc((100vw - 2 * var(--margin) - 11 * var(--gutter)) / 12);
+  --unit: 8px;
+
+  /* Touch: 96 px circles are about 15 mm on this screen. */
+  --button: 96px;
+  /* Grown-up controls (mute) are smaller and quieter, so they draw fewer taps. */
+  --button-small: 64px;
+  --button-ring: 3px;
+  --tool-gap: 16px;
+  --crayon-dot: 36px;
+
+  /* Type: Allo at full roundness. */
+  --font: "Allo", system-ui, sans-serif;
+  --round: "ROND" 100;
+  --name-size: 26px;
+  --name-weight: 780;
+
+  /* Motion: springy but short. Animate transform and opacity only. */
+  --spring: linear(0, 0.36 9%, 0.84 20%, 1.07 30%, 1.11 37%, 1.06 48%, 0.99 62%, 1.003 80%, 1);
+  --press: 90ms;
+  --pop: 420ms;
+  --fade: 240ms;
+  --trash: 380ms;
+  --fly-scale: 0.05;
+  --tools-drop: 24px;
+  /* Dots behind the drawing paper. */
+  --behind: 0.12;
+}

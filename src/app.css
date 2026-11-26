@@ -1,0 +1,278 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-variation-settings: var(--round);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+button {
+  font: inherit;
+  font-variation-settings: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Page: 12 columns. The canvases bleed over columns 1–9 to the screen's edges; the picture
+   buttons take columns 10–12. */
+.app {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 1fr;
+  column-gap: var(--gutter);
+  padding: var(--margin);
+}
+
+.field,
+.ink {
+  grid-column: 1 / 10;
+  grid-row: 1;
+  margin: calc(-1 * var(--margin)) calc(-0.5 * var(--gutter)) calc(-1 * var(--margin)) calc(-1 * var(--margin));
+  width: calc(100% + var(--margin) + var(--gutter) / 2);
+  height: calc(100% + 2 * var(--margin));
+  touch-action: none;
+  transition: opacity var(--fade) ease-out;
+  /* Explicit layers: a faded canvas (opacity < 1) would otherwise paint, and catch touches, above
+     the drawing paper. */
+  position: relative;
+  z-index: 0;
+}
+
+.ink {
+  z-index: 1;
+}
+
+.mute,
+.tools,
+.controls {
+  position: relative;
+  z-index: 2;
+}
+
+/* While drawing, the dots wait faintly behind the paper. */
+.field.is-behind {
+  opacity: var(--behind);
+}
+
+.ink {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ink.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Round buttons share one look: a faint ring, a press squish. */
+.shape,
+.mute,
+.tool,
+.crayon {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 var(--button-ring) var(--ink-faint);
+  transition: transform var(--press) ease-out, opacity var(--press) ease-out;
+}
+
+.shape:active,
+.mute:active,
+.tool:active,
+.crayon:active {
+  transform: scale(0.9);
+}
+
+/* Two across, five down, filling the column top to bottom margin. */
+.controls {
+  grid-column: 10 / 13;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(2, var(--button));
+  grid-auto-rows: var(--button);
+  justify-content: space-between;
+  align-content: space-between;
+  min-height: 0;
+}
+
+.shape {
+  width: var(--button);
+  height: var(--button);
+}
+
+.shape[aria-pressed="true"] {
+  background: color-mix(in srgb, currentColor 14%, var(--paper));
+  box-shadow: inset 0 0 0 var(--button-ring) currentColor;
+  animation: pop var(--pop) var(--spring);
+}
+
+.shape.is-name span {
+  font-size: var(--name-size);
+  font-weight: var(--name-weight);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.82);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Grown-up control, top left over the canvas: smaller and in plain ink. */
+.mute {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  align-self: start;
+  justify-self: start;
+  width: var(--button-small);
+  height: var(--button-small);
+  color: var(--ink);
+}
+
+.mute[aria-pressed="true"] {
+  opacity: 0.45;
+}
+
+/* Drawing tools along the bottom of the canvas: four crayons, new page, sparkle. */
+.tools {
+  grid-column: 1 / 10;
+  grid-row: 1;
+  align-self: end;
+  justify-self: start;
+  display: flex;
+  gap: var(--tool-gap);
+  opacity: 0;
+  transform: translateY(var(--tools-drop));
+  pointer-events: none;
+  transition: opacity var(--fade) ease-out, transform var(--pop) var(--spring);
+}
+
+.tools.is-on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.tools.is-dots {
+  opacity: 1;
+  transform: none;
+}
+
+.tools.is-dots > :not(.sparkle) {
+  opacity: 0;
+}
+
+.tools.is-dots .sparkle {
+  pointer-events: auto;
+  background: color-mix(in srgb, currentColor 14%, var(--paper));
+  box-shadow: inset 0 0 0 var(--button-ring) currentColor;
+}
+
+.crayon,
+.tool {
+  width: var(--button-small);
+  height: var(--button-small);
+}
+
+.crayon::after {
+  content: "";
+  width: var(--crayon-dot);
+  height: var(--crayon-dot);
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform var(--pop) var(--spring);
+}
+
+.crayon[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 var(--button-ring) currentColor;
+}
+
+.crayon[aria-pressed="true"]::after {
+  transform: scale(1.25);
+}
+
+.tool {
+  color: var(--ink);
+}
+
+/* The drawing flies into the trash: shrinks toward the button and fades. */
+.ink.is-trashing {
+  transform: translate(var(--fly-x), var(--fly-y)) scale(var(--fly-scale));
+  opacity: 0;
+  transition: transform var(--trash) ease-in, opacity var(--trash) ease-in;
+}
+
+/* The trash gulps when the drawing lands (or bounces when there's nothing to throw away). */
+.trash.is-gulping {
+  animation: gulp var(--pop) var(--spring);
+}
+
+@keyframes gulp {
+  from {
+    transform: scale(1.22);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.sparkle {
+  margin-left: var(--tool-gap);
+  color: var(--purple);
+}
+
+/* Once something is drawn, the sparkle breathes to say "tap me". */
+.sparkle.is-ready {
+  background: color-mix(in srgb, currentColor 14%, var(--paper));
+  box-shadow: inset 0 0 0 var(--button-ring) currentColor;
+  animation: breathe 1.6s ease-in-out infinite;
+}
+
+.sparkle.is-nudged:not(.is-ready) {
+  animation: wiggle 360ms ease-out;
+}
+
+@keyframes breathe {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes wiggle {
+  25% {
+    transform: rotate(-12deg);
+  }
+  75% {
+    transform: rotate(12deg);
+  }
+}
+
+.note {
+  grid-column: 1 / 10;
+  grid-row: 1;
+  align-self: center;
+  justify-self: center;
+  font-size: 20px;
+}

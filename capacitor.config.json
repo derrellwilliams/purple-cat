@@ -1,0 +1,17 @@
+{
+  "appId": "com.derrellwilliams.purplecat",
+  "appName": "Purple Cat",
+  "backgroundColor": "#faf7f0",
+  "webDir": "dist-android",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": false
+    }
+  }
+}

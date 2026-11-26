@@ -1,0 +1,18 @@
+node_modules/
+dist-android/
+build/
+*.apk
+.DS_Store
+.env*
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+.claude/.cc-writes
+
+# Local only: notes and plan stay on this machine
+/CLAUDE.md
+/docs/PLAN.md
+/scratch/
+
+# The child's name: kept out of the public repo
+/name.local.json
+/src/shapes/name.gen.ts
