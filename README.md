@@ -18,6 +18,3 @@ adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 
 - Typeface: [Allo](https://allo.joshpuckett.me) by Josh Puckett, SIL Open Font License 1.1 (`src/design/fonts/Allo-OFL.txt`).
 - Icons and shapes: [Phosphor Icons](https://phosphoricons.com), MIT.
-- The dot physics grew out of the stipple planet on my portfolio site.
-
-Code is MIT licensed.
