@@ -16,7 +16,3 @@ npm run apk            # debug APK (needs JDK 21 and the Android SDK, platform 3
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## Credits
-
-- Typeface: [Allo](https://allo.joshpuckett.me) by Josh Puckett, SIL Open Font License 1.1 (`src/design/fonts/Allo-OFL.txt`).
-- Icons and shapes: [Phosphor Icons](https://phosphoricons.com), MIT.
