@@ -2,6 +2,8 @@
 
 **A dot-and-drawing toy for small hands, on an Amazon Fire HD 8.** Thousands of colored dots form a cat, a heart, a star and more. Push them around with your fingers and they spring back. Draw something and it turns into dots too.
 
+![Pushing the dot cat around, switching to the flower, drawing a smiley face and turning it into dots](docs/media/demo.gif)
+
 Built with Vite, Preact, TypeScript and WebGL2, packaged with Capacitor and sideloaded. No network permission, no ads, no accounts.
 
 ## Run it
