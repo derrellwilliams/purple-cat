@@ -20,6 +20,8 @@ export const pictures: { id: PictureId; colors: [ColorName, ColorName] }[] = [
 ];
 
 export const nameText = childName?.text ?? "";
+/** The name's first letter, for its button. */
+export const nameInitial = [...nameText][0]?.toUpperCase() ?? "";
 
 // Mask pixels on the longer side: enough detail for 5000 dots.
 const MASK = 320;

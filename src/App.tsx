@@ -3,7 +3,7 @@ import { Icon } from "./design/Icon";
 import type { ColorName } from "./design/palette";
 import { startDrawing, type Drawing } from "./draw/draw";
 import { startField, type Field } from "./field/field";
-import { nameText, pictureFor, pictures, type PictureId } from "./shapes/shapes";
+import { nameInitial, nameText, pictureFor, pictures, type PictureId } from "./shapes/shapes";
 import * as sound from "./sound/sound";
 
 // 5000 felt good on the tablet (2026-11-26).
@@ -220,7 +220,7 @@ export function App() {
             style={{ color: `var(--${p.colors[0]})` }}
             onClick={() => pick(p.id, i)}
           >
-            {p.id === "name" ? <span>{nameText}</span> : <Icon name={p.id} size={56} />}
+            {p.id === "name" ? <span>{nameInitial}</span> : <Icon name={p.id} size={56} />}
           </button>
         ))}
         <button

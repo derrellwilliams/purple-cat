@@ -38,7 +38,7 @@
   /* Type: Allo at full roundness. */
   --font: "Allo", system-ui, sans-serif;
   --round: "ROND" 100;
-  --name-size: 26px;
+  --name-size: 52px;
   --name-weight: 780;
 
   /* Motion: springy but short. Animate transform and opacity only. */
