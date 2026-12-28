@@ -1,0 +1,34 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  secrets:
+    uses: derrellwilliams/shared-workflows/.github/workflows/secrets.yml@main
+  app:
+    uses: derrellwilliams/shared-workflows/.github/workflows/node.yml@main
+    with:
+      node-version: "26"
+      run: |
+        # No name.local.json in CI: this writes a null name, so the name button is built hidden.
+        npm run name
+        npm run typecheck
+        npm test
+        npm run build:android
+        cd android
+        JAVA_HOME="$JAVA_HOME_21_X64" ./gradlew assembleDebug --console=plain
+  # Merges Dependabot and `automerge`-labelled PRs once everything above passed.
+  automerge:
+    needs: [secrets, app]
+    uses: derrellwilliams/shared-workflows/.github/workflows/automerge.yml@main
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: read
