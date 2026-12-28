@@ -21,7 +21,7 @@
     "preact": "11.2.0"
   },
   "devDependencies": {
-    "@capacitor/cli": "8.6.2",
+    "@capacitor/cli": "8.7.2",
     "@phosphor-icons/core": "2.1.1",
     "@preact/preset-vite": "2.10.6",
     "fontkit": "2.0.4",
